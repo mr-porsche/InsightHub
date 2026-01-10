@@ -4,3 +4,8 @@ export type Metric = {
   unit: string;
   timestamp: Date;
 };
+
+export type MetricQuery = {
+  limit?: number;
+  sort?: 'asc' | 'desc';
+};

@@ -7,4 +7,9 @@ export const createMetricSchema = z.object({
   timestamp: z.string().datetime(),
 });
 
+export const metricQuerySchema = z.object({
+  limit: z.coerce.number().int().positive().max(500).optional(),
+  sort: z.enum(['asc', 'desc']).optional(),
+});
+
 export type CreateMetricInput = z.infer<typeof createMetricSchema>;

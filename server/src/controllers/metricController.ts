@@ -1,6 +1,6 @@
-import { Request, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import { createMetric, getMetrics } from '../services/metricService.js';
-import { createMetricSchema } from '../validators/metricSchema.js';
+import { createMetricSchema, metricQuerySchema } from '../validators/metricSchema.js';
 import { AppError } from '../utils/appError.js';
 
 export async function createMetricHandler(req: Request, res: Response) {
@@ -15,7 +15,13 @@ export async function createMetricHandler(req: Request, res: Response) {
   res.status(201).json(metric);
 }
 
-export async function getMetricHandler(_req: Request, res: Response) {
-  const metrics = await getMetrics();
-  res.json(metrics);
+export async function getMetricHandler(req: Request, res: Response, next: NextFunction) {
+  try {
+    const parsedQuery = metricQuerySchema.parse(req.query);
+
+    const metrics = await getMetrics(parsedQuery);
+    res.json(metrics);
+  } catch (err) {
+    next(err);
+  }
 }
