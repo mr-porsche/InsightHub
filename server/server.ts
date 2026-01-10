@@ -4,6 +4,7 @@ import 'dotenv/config';
 import { connectDB } from './src/config/db.js';
 import { metricRouter } from './src/routes/metricRoutes.js';
 import { errorMiddleware } from './src/utils/errorMiddleware.js';
+import seedRouter from './src/routes/seedRoutes.js';
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
+app.use('/seed', seedRouter);
 app.use('/api/metrics', metricRouter);
 app.use(errorMiddleware);
 
