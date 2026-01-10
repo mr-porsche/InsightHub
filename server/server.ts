@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
+import { connectDB } from './src/config/db.js';
+import { metricRouter } from './src/routes/metricRoutes.js';
 
 const app = express();
 
@@ -13,7 +15,11 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
+app.use('/api/metrics', metricRouter);
+
 const PORT = process.env.PORT ? Number(process.env.PORT) : 5000;
+
+await connectDB();
 
 app.listen(PORT, () => {
   console.log(`🍃 Server running on http://localhost:${PORT}`);
