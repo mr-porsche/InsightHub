@@ -3,6 +3,7 @@ import cors from 'cors';
 import 'dotenv/config';
 import { connectDB } from './src/config/db.js';
 import { metricRouter } from './src/routes/metricRoutes.js';
+import { errorMiddleware } from './src/utils/errorMiddleware.js';
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/metrics', metricRouter);
+app.use(errorMiddleware);
 
 const PORT = process.env.PORT ? Number(process.env.PORT) : 5000;
 
