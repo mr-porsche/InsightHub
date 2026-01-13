@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { createMetric, getMetrics } from '../services/metricService.js';
+import { createMetric, getMetricAggregates, getMetrics } from '../services/metricService.js';
 import { createMetricSchema, metricQuerySchema } from '../validators/metricSchema.js';
 import { AppError } from '../utils/appError.js';
 
@@ -21,6 +21,15 @@ export async function getMetricHandler(req: Request, res: Response, next: NextFu
 
     const metrics = await getMetrics(parsedQuery);
     res.json(metrics);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function getMetricAggregatesHandler(_req: Request, res: Response, next: NextFunction) {
+  try {
+    const aggregates = await getMetricAggregates();
+    res.json(aggregates);
   } catch (err) {
     next(err);
   }
